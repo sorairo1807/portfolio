@@ -35,7 +35,7 @@ document.addEventListener("click", (event) => {
 
 window.matchMedia("(min-width: 701px)").addEventListener("change", closeMenu);
 
-document.querySelector(".copy-email").addEventListener("click", async () => {
+document.querySelector(".copy-email")?.addEventListener("click", async () => {
   const status = document.querySelector(".copy-status");
 
   try {

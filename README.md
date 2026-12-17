@@ -4,9 +4,17 @@
 
 ## 公開前に差し替えるもの
 
-- 問い合わせ先を変更する場合は `index.html` の `mailto:kkawanabe@srir.jp`
+- 問い合わせ先を変更する場合は `index.html` の Google フォーム URL と `en/contact/index.html` のメールアドレス
 - 必要に応じて `<title>`、OGP文言、フッター表記
 
 ## 公開方法
 
-このフォルダの `index.html`、`styles.css`、`script.js`、`assets/` をそのまま静的ホスティングにアップロードできます。Netlify、Vercel、GitHub Pages などで公開できます。
+このフォルダの静的ファイルをそのまま公開できます。日本語トップは `/`、英語版は `/en/` 以下です。Cloudflare Pages ではフレームワーク指定なし、ビルドコマンドなし、出力ディレクトリ `.` を想定します。
+
+## 英語版の更新
+
+- ページは `en/<slug>/index.html`、記事は `en/blog/<slug>/index.html` に追加します。HTML の本文、title、description、canonical、JSON-LD の内容を一致させます。
+- 公開するページだけ `sitemap.xml` に追加します。英語版ブログ一覧と関連ページから内部リンクを張ります。
+- 数字を伴う実績、顧客名、スクリーンショットは、本人の担当と公開許諾を確認してから掲載します。研究所の公開デモと顧客への導入成果は分けて記述します。
+- プラットフォーム仕様や料金は公開時に公式資料で確認します。記事には著者、公開日、更新日、参照元を記載します。
+- `robots.txt` と Cloudflare 側のクローラー設定を照合し、検索用クローラーが公開ページを取得できることを確かめます。
