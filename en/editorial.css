@@ -249,6 +249,15 @@ section[id]{scroll-margin-top:88px}
 .form-status{font-size:12px;line-height:1.7;text-align:center;color:#48653b;margin-top:11px}
 .form-status:empty{display:none}
 .form-status a{text-decoration:underline}
+.draft-fallback{margin-top:20px;padding-top:18px;border-top:1px solid #cbd6be;color:#3d5539}
+.draft-fallback p{font-size:13px;line-height:1.65}
+.draft-fallback label{display:block;margin:14px 0 7px;font-size:13px;font-weight:700}
+.draft-fallback textarea{display:block;width:100%;min-height:190px;padding:12px;border:1px solid #cbd6be;background:#fffefb;color:#2b482e;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}
+.draft-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.draft-actions button,.draft-actions a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:9px 14px;border:1px solid var(--green);font-size:13px;font-weight:700;text-align:center}
+.draft-actions button{background:var(--green);color:var(--white)}
+.draft-actions a{color:var(--green)}
+#draft-copy-status:empty{display:none}
 .site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:40px;padding-bottom:31px}
 .footer-display{flex-basis:100%;font:400 clamp(7rem,18.8vw,19rem)/.8 var(--serif);letter-spacing:-.06em;color:#d4ddc9;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:14px}
 .footer-display>span{color:#bdcbae}

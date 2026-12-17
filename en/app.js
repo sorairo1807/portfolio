@@ -201,11 +201,29 @@ document.getElementById('inquiry-form').addEventListener('submit', event => {
   ].join('\n');
   const draftUrl = 'mailto:' + emailAddress + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   const status = document.getElementById('form-status');
-  const retryLink = document.createElement('a');
-  retryLink.href = draftUrl;
-  retryLink.target = '_blank';
-  retryLink.rel = 'noopener noreferrer';
-  retryLink.textContent = 'Open the email draft again';
-  status.replaceChildren(document.createTextNode('Your details are ready. '), retryLink, document.createTextNode(', or email ' + emailAddress + ' directly. Nothing has been sent yet.'));
-  retryLink.click();
+  document.getElementById('draft-recipient').textContent = emailAddress;
+  document.getElementById('draft-preview').value = 'To: ' + emailAddress + '\nSubject: ' + subject + '\n\n' + body;
+  document.getElementById('retry-draft').href = draftUrl;
+  document.getElementById('draft-fallback').hidden = false;
+  document.getElementById('draft-copy-status').textContent = '';
+  status.textContent = 'If your email app did not open, use the copy option below. Nothing has been sent yet.';
+  try {
+    window.location.assign(draftUrl);
+  } catch {
+    // A browser without a mail handler can still use the prepared message below.
+  }
+});
+
+document.getElementById('copy-draft').addEventListener('click', async () => {
+  const preview = document.getElementById('draft-preview');
+  const status = document.getElementById('draft-copy-status');
+  try {
+    if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(preview.value);
+    status.textContent = 'Email details copied. Paste them into your email app, then review and send.';
+  } catch {
+    preview.focus();
+    preview.select();
+    status.textContent = 'Email details selected. Use your device’s Copy command, then paste them into your email app.';
+  }
 });
