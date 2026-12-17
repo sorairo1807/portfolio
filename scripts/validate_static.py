@@ -78,7 +78,7 @@ def resolve_local(page, value):
 
 
 def main():
-    pages = [ROOT / "index.html", *sorted((ROOT / "en").rglob("index.html"))]
+    pages = [ROOT / "index.html", ROOT / "privacy/index.html", *sorted((ROOT / "en").rglob("index.html"))]
     errors = []
     for page in pages:
         parser = PageParser()
