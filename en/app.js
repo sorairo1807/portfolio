@@ -147,8 +147,13 @@ updateTabOrientation();
 
 document.querySelectorAll('[data-plan]').forEach(link => {
   link.addEventListener('click', () => {
-    document.getElementById('contact-plan').value = link.dataset.plan;
-    document.getElementById('form-status').replaceChildren();
+    const plan = link.dataset.plan;
+    const formLink = document.getElementById('google-form-link');
+    const url = new URL(formLink.dataset.formUrl);
+    url.searchParams.set('usp', 'pp_url');
+    url.searchParams.set('entry.1885702303', `I am interested in ${plan}.\n\nMy project: `);
+    formLink.href = url.toString();
+    document.getElementById('selected-plan').textContent = `Selected plan: ${plan}. You can edit this in the contact form.`;
   });
 });
 
@@ -173,57 +178,5 @@ document.getElementById('copy-email').addEventListener('click', async () => {
     selection.removeAllRanges();
     selection.addRange(range);
     notify('Email selected. Use your device’s Copy command.');
-  }
-});
-
-document.getElementById('inquiry-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  const value = field => String(data.get(field) || '').trim();
-  const subject = 'LINE project inquiry: ' + value('plan');
-  const body = [
-    'Hi Kota,',
-    '',
-    'I would like to discuss a LINE project for Japan.',
-    '',
-    'Name: ' + value('name'),
-    'Email: ' + value('email'),
-    'Website: ' + (value('website') || 'Not provided'),
-    'Interested in: ' + value('plan'),
-    '',
-    'Project goals:',
-    value('goal'),
-    '',
-    'Thank you,',
-    value('name')
-  ].join('\n');
-  const draftUrl = 'mailto:' + emailAddress + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  const status = document.getElementById('form-status');
-  document.getElementById('draft-recipient').textContent = emailAddress;
-  document.getElementById('draft-preview').value = 'To: ' + emailAddress + '\nSubject: ' + subject + '\n\n' + body;
-  document.getElementById('retry-draft').href = draftUrl;
-  document.getElementById('draft-fallback').hidden = false;
-  document.getElementById('draft-copy-status').textContent = '';
-  status.textContent = 'If your email app did not open, use the copy option below. Nothing has been sent yet.';
-  try {
-    window.location.assign(draftUrl);
-  } catch {
-    // A browser without a mail handler can still use the prepared message below.
-  }
-});
-
-document.getElementById('copy-draft').addEventListener('click', async () => {
-  const preview = document.getElementById('draft-preview');
-  const status = document.getElementById('draft-copy-status');
-  try {
-    if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
-    await navigator.clipboard.writeText(preview.value);
-    status.textContent = 'Email details copied. Paste them into your email app, then review and send.';
-  } catch {
-    preview.focus();
-    preview.select();
-    status.textContent = 'Email details selected. Use your device’s Copy command, then paste them into your email app.';
   }
 });
