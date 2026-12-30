@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://srir.jp/sitemap.xml
+Disallow: /line-database
